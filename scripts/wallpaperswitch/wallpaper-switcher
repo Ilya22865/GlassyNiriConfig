@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+
+# Настройки темы Rofi
+ROFI_DIR="$HOME/.config/rofi"
+ROFI_THEME="style-1"
+
+# Путь к папке с обоями
+WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+
+# Проверка, существует ли папка
+if [ ! -d "$WALLPAPER_DIR" ]; then
+  echo "❌ Папка с обоями не найдена: $WALLPAPER_DIR"
+  exit 1
+fi
+
+# 1. Генерируем список и скрываем текст в Rofi
+SELECTED=$(find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" -o -iname "*.gif" \) -printf "%f\n" | while read -r img; do
+  # Формат: \0icon\x1fПуть — если перед \0 ничего нет, текст скрывается, но Rofi вернет индекс или имя
+  echo -en "$img\0icon\x1f${WALLPAPER_DIR}/${img}\n"
+done | rofi \
+  -dmenu \
+  -i \
+  -show-icons \
+  -p "🌌 Обои:" \
+  -theme "${ROFI_DIR}/${ROFI_THEME}.rasi" \
+  -theme-str '
+    /* Перестраиваем список в сетку (5 колонок) */
+    listview {
+        columns: 5;
+        lines: 3;
+        layout: vertical;
+        fixed-columns: true;
+    }
+    /* Делаем элементы квадратными под превью */
+    element {
+        orientation: vertical;
+        padding: 10px;
+    }
+    /* Скрываем текст полностью */
+    element-text {
+        enabled: false;
+    }
+    /* Увеличиваем размер картинок (например, до 128px или больше) */
+    element-icon {
+        size: 128px;
+        horizontal-align: 0.5;
+    }
+  ')
+
+# Если нажали Esc или ничего не выбрали — выходим
+if [ -z "$SELECTED" ]; then
+  exit 0
+fi
+
+# Восстанавливаем полный путь к файлу
+FULL_PATH="${WALLPAPER_DIR}/${SELECTED}"
+
+echo "🎨 Устанавливаю: $FULL_PATH"
+
+# 2. Применяем обои через awww
+awww img "$FULL_PATH" --transition-fps 120 --transition-duration 3 --transition-type random

@@ -7,6 +7,7 @@
   "margin-right": 5,
   "height": 30,
   "modules-left": [
+    "custom/logo",
     "niri/workspaces"
   ],
   "modules-center": [
@@ -21,6 +22,9 @@
     "idle_inhibitor",
     "battery"
   ],
+  "custom/logo": {
+    "format": "<span size='13000'>   </span>"
+  },
   "niri/workspaces": {
     "on-click": "activate",
     "format": "{icon}",
@@ -117,5 +121,8 @@
       "critical": 10
     },
     "tooltip": false
+  },
+  "tray": {
+    "spacing": 5
   }
 }

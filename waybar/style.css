@@ -68,7 +68,6 @@ window#waybar {
 
 #battery {
   color: #9ddb9f;
-  background-color: rgba(0, 0, 0, 0.3);
 }
 
 #battery.warning,
@@ -83,4 +82,12 @@ window#waybar {
 
 #battery.mid {
   color: #e0d0a3
+}
+
+#custom-logo {
+  color: #7cd2e5;
+}
+
+#tray {
+  background-color: rgba(0, 0, 0, 0.3);
 }
