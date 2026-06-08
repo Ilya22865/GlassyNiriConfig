@@ -1,0 +1,1 @@
+complete --command anicli-ru --no-files --arguments "(env _ANICLI_RU_COMPLETE=complete_fish _TYPER_COMPLETE_FISH_ACTION=get-args _TYPER_COMPLETE_ARGS=(commandline -cp) anicli-ru)" --condition "env _ANICLI_RU_COMPLETE=complete_fish _TYPER_COMPLETE_FISH_ACTION=is-args _TYPER_COMPLETE_ARGS=(commandline -cp) anicli-ru"
