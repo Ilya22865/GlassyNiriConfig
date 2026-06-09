@@ -351,27 +351,22 @@ window-rule {
   open-on-workspace "2"
 }
 layer-rule {
-    match namespace="waybar"
-    match layer="top"
-
-    // Properties that apply continuously.
-    block-out-from "screencast"
-    // block-out-from "screen-capture"
-
-    shadow {
-        on
-        // off
-        softness 40
-        spread 5
-        offset x=0 y=5
-        draw-behind-window true
-        color "#00000000"
-        // inactive-color "#00000064"
+    match namespace="gtk-layer-shell"
+    background-effect {
+        xray false
+        blur true
     }
+}
+layer-rule {
+    match namespace="rofi"
+    background-effect {
+        xray false
+        blur true
+    }
+}
 
-    geometry-corner-radius 5
-    place-within-backdrop true
-
+layer-rule {
+    match namespace="waybar"
     background-effect {
         xray true
         blur true
@@ -448,14 +443,13 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
     Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn-sh "~/.config/rofi/drun.sh"; }
     Super+Shift+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
-    Super+W hotkey-overlay-title="Open browser: zen" { spawn "zen-browser"; }
-    Super+Shift+P hotkey-overlay-title="Open wlogout: " { spawn "wlogout"; }
+    Super+W hotkey-overlay-title="Open browser: zen" { spawn "firefox"; }
+    Super+Shift+P hotkey-overlay-title="Open wlogout: " { spawn "nwg-bar"; }
     Super+Shift+C hotkey-overlay-title="Hyprpicker: " { spawn-sh "hyprpicker -a"; }
     Super+E hotkey-overlay-title="Open yazi: " { spawn "foot" "yazi"; }
     Mod+Shift+Q {
         spawn "bash" "-c" "pgrep waybar && pkill waybar || waybar &"
     }
-    Super+Shift+Ctrl+R hotkey-overlay-title=null { spawn "recordly"; } 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the enti
     // For example, this is a standard bind to toggle the screen reader (orca).
